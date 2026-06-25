@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════
+   aioa_admin.css — Misago All-in-One Accessibility plugin
+   Mirrors MoinMoin aioa_admin.css icon grid styling exactly.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Icon option tile (type grid) ── */
+.icon-option {
+    background-color: #4B0082;
+    width: 115px !important;
+    min-width: 115px !important;
+    height: 115px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;             /* whole tile is clickable */
+    pointer-events: auto;        /* never block clicks */
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin: 8px 8px 28px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.icon-option:hover {
+    border-color: #a987d8;
+    box-shadow: 0 0 5px rgba(169,135,216,.6);
+}
+
+/* Icon image — clicks pass through to the label */
+.icon-option img.aioa-icon-img {
+    width: 65px;
+    height: 65px;
+    pointer-events: none;
+    display: block;
+}
+
+/* Hidden radio — zero size, never intercepts clicks */
+.icon-option input[type="radio"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Checkmark badge */
+.icon-option .checkmark {
+    display: none;
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #4CAF50;
+    color: #fff;
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 50%;
+    box-shadow: 0 0 3px rgba(0,0,0,.3);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Selected state */
+.icon-option.selected {
+    border-color: #4CAF50;
+    box-shadow: 0 0 6px rgba(76,175,80,.7);
+}
+.icon-option.selected .checkmark {
+    display: block;
+}
+
+/* ── Icon type grid wrapper ── */
+.icon-select-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    width: 56%;
+    padding: 4px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fafafa;
+    max-height: none!important;
+    overflow-y: auto;
+}
+
+/* ── Icon size grid wrapper ── */
+.icon-size-select-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    /* width: 56%; */
+    padding: 4px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+/* Size icon image — pointer-events none so clicks reach the label */
+.icon-option img.aioa-icon-img-size {
+    display: block;
+    pointer-events: none;
+}

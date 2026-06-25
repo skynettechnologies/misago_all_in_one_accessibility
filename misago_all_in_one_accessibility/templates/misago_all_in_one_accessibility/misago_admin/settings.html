@@ -1,0 +1,276 @@
+{% extends "misago/admin/layout.html" %}
+{% load i18n static %}
+
+{% block title %}All in One Accessibility | {{ block.super }}{% endblock title %}
+
+{% block extra-head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'misago_all_in_one_accessibility/css/aioa_admin.css' %}">
+<style>
+  /* ── Page header ── */
+  .aioa-header {
+    background: linear-gradient(135deg, #420083 0%, #6a0dad 100%);
+    color: #fff;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .aioa-header .aioa-logo {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .aioa-header h1 { margin: 0; font-size: 1.4rem; font-weight: 600; }
+  .aioa-header p  { margin: 3px 0 0; opacity: 0.85; font-size: 0.88rem; }
+
+  /* ── Card wrapper ── */
+  .aioa-card {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .aioa-card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 11px 20px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #420083;
+    border-radius: 6px 6px 0 0;
+  }
+  .aioa-card-header i { margin-right: 7px; }
+  .aioa-card-body { padding: 20px 24px; }
+
+  /* ── Field rows
+       NOTE: every row MUST carry both .aioa-field AND .field-{name}
+       so the toggle JS can find them with: .aioa-field.field-{name}
+  ── */
+  .aioa-field {
+    margin-bottom: 18px;
+  }
+  .aioa-field label {
+    display: block; font-weight: 500;
+    margin-bottom: 5px; font-size: 0.9rem;
+  }
+  .aioa-field .help       { font-size: 0.8rem; color: #6c757d; margin-top: 3px; }
+  .aioa-field .errorlist  { color: #dc3545; font-size: 0.85rem; margin-top: 4px; padding: 0; list-style: none; }
+
+  .aioa-field input[type="text"],
+  .aioa-field input[type="number"],
+  .aioa-field select {
+    width: 100%; max-width: 420px;
+    padding: 7px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  /* ── Color preview ── */
+  .aioa-color-row { display: flex; align-items: center; gap: 10px; }
+  .aioa-color-preview {
+    width: 30px; height: 30px;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+
+  /* ── Checkbox row ── */
+  .aioa-check-row { display: flex; align-items: center; gap: 8px; }
+  .aioa-check-row input[type="checkbox"] { width: 16px; height: 16px; }
+
+  /* ── Two-column layout for precise positioning ── */
+  .aioa-two-col { display: flex; gap: 20px; flex-wrap: wrap; }
+  .aioa-two-col > div { flex: 1; min-width: 180px; }
+
+  .icon-size-select-wrapper{
+    max-height: none!important
+  }
+</style>
+{% endblock extra-head %}
+
+{% block content %}
+<div class="aioa-header">
+  <div class="aioa-logo"><i class="fa fa-universal-access"></i></div>
+  <div>
+    <h1>All in One Accessibility</h1>
+    <p>Configure the AIOA widget appearance and position for your Misago forum.</p>
+  </div>
+</div> 
+ 
+  
+
+{# ── Notices ── #}
+<div class="aioa-card" style="border-left: 4px solid #420083;">
+  <div class="aioa-card-body" style="padding: 16px 20px;">
+    <p style="margin: 0; color: #2e2421; font-size: 0.9rem; line-height: 1.55;">
+      <strong>{% trans "NOTE:" %}</strong>
+      {% trans "Currently, All in One Accessibility is dedicated to enhancing accessibility specifically for websites and online stores. Please upgrade to the full version of" %}
+      <a href="https://ada.skynettechnologies.us/trial-subscription" target="_blank"
+         style="color: #420083; font-weight: 600; text-decoration: underline;">
+        {% trans "All in One Accessibility Pro with 10 days free trial" %}
+      </a>.
+    </p>
+    <p style="margin: 0; color: #2e3136; font-size: 0.9rem; line-height: 1.55;">
+      {% trans "It may take a few seconds for changes to appear on your website. If you don't see the changes, try clearing your browser cache or checking in a private browsing window." %}
+    </p>
+  </div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+
+  {# ══════════════════════════════════════════ #}
+  {# Widget Appearance                          #}
+  {# ══════════════════════════════════════════ #}
+  <div class="aioa-card">
+    <div class="aioa-card-header"><i class="fa fa-paint-brush"></i>Widget Appearance</div>
+    <div class="aioa-card-body">
+
+      {# Color code #}
+      <div class="aioa-field field-aioa_color_code">
+        <label for="{{ form.aioa_color_code.id_for_label }}">{{ form.aioa_color_code.label }}</label>
+        <div class="aioa-color-row">
+          {{ form.aioa_color_code }}
+          <span id="aioa-color-preview" class="aioa-color-preview"
+                style="background:#{{ form.aioa_color_code.value|default:'420083' }};"></span>
+        </div>
+        <div class="help">{{ form.aioa_color_code.help_text }}</div>
+        {{ form.aioa_color_code.errors }}
+      </div>
+
+      {# Widget Position — hidden when precise positioning is ON #}
+      <div class="aioa-field field-aioa_place"{% if form.enable_widget_icon_position.value %} style="display:none;"{% endif %}>
+        <label for="{{ form.aioa_place.id_for_label }}">{{ form.aioa_place.label }}</label>
+        {{ form.aioa_place }}
+        {{ form.aioa_place.errors }}
+      </div>
+      <div class="aioa-field field-enable_widget_icon_position">
+        <div class="aioa-check-row">
+          {{ form.enable_widget_icon_position }}
+          <label for="{{ form.enable_widget_icon_position.id_for_label }}">{{ form.enable_widget_icon_position.label }}</label>
+        </div>
+      </div>
+
+      {# Horizontal offset — shown only when toggle is ON #}
+      <div class="aioa-field field-to_the_right_px"{% if not form.enable_widget_icon_position.value %} style="display:none;"{% endif %}>
+        <div class="aioa-two-col">
+          <div>
+            <label for="{{ form.to_the_right.id_for_label }}">{{ form.to_the_right.label }}</label>
+            {{ form.to_the_right }}
+          </div>
+          <div>
+            <label for="{{ form.to_the_right_px.id_for_label }}">{{ form.to_the_right_px.label }}</label>
+            {{ form.to_the_right_px }}
+            <div class="help">{{ form.to_the_right_px.help_text }}</div>
+          </div>
+        </div>
+      </div>
+
+      {# Vertical offset — shown only when toggle is ON #}
+      <div class="aioa-field field-to_the_bottom_px"{% if not form.enable_widget_icon_position.value %} style="display:none;"{% endif %}>
+        <div class="aioa-two-col">
+          <div>
+            <label for="{{ form.to_the_bottom.id_for_label }}">{{ form.to_the_bottom.label }}</label>
+            {{ form.to_the_bottom }}
+          </div>
+          <div>
+            <label for="{{ form.to_the_bottom_px.id_for_label }}">{{ form.to_the_bottom_px.label }}</label>
+            {{ form.to_the_bottom_px }}
+            <div class="help">{{ form.to_the_bottom_px.help_text }}</div>
+          </div>
+        </div>
+      </div>
+
+      {# Widget Size #}
+      <div class="aioa-field field-aioa_size">
+        <label for="{{ form.aioa_size.id_for_label }}">{{ form.aioa_size.label }}</label>
+        {{ form.aioa_size }}
+        {{ form.aioa_size.errors }}
+      </div>
+
+      {# Icon Type (custom radio widget) #}
+      <div class="aioa-field field-aioa_icon_type">
+        <label>{{ form.aioa_icon_type.label }}</label>
+        {{ form.aioa_icon_type }}
+        {{ form.aioa_icon_type.errors }}
+      </div>
+
+    </div>
+  </div>
+
+  {# ══════════════════════════════════════════ #}
+  {# Icon Size                                 #}
+  {# ══════════════════════════════════════════ #}
+  <div class="aioa-card">
+    <div class="aioa-card-header"><i class="fa fa-expand"></i>Icon Size</div>
+    <div class="aioa-card-body">
+
+      {# Desktop Icon Size selector — hidden when custom size is ON #}
+      <div class="aioa-field field-aioa_icon_size"{% if form.enable_icon_custom_size.value %} style="display:none;"{% endif %}>
+        <label>{{ form.aioa_icon_size.label }}</label>
+        {{ form.aioa_icon_size }}
+        {{ form.aioa_icon_size.errors }}
+      </div>
+
+      {# Toggle: Enable Custom Icon Size #}
+      <div class="aioa-field field-enable_icon_custom_size">
+        <div class="aioa-check-row">
+          {{ form.enable_icon_custom_size }}
+          <label for="{{ form.enable_icon_custom_size.id_for_label }}">{{ form.enable_icon_custom_size.label }}</label>
+        </div>
+      </div>
+
+      {# Custom size value — shown only when toggle is ON #}
+      <div class="aioa-field field-aioa_size_value"{% if not form.enable_icon_custom_size.value %} style="display:none;"{% endif %}>
+        <label for="{{ form.aioa_size_value.id_for_label }}">{{ form.aioa_size_value.label }}</label>
+        {{ form.aioa_size_value }}
+        <div class="help">{{ form.aioa_size_value.help_text }}</div>
+        {{ form.aioa_size_value.errors }}
+      </div>
+
+    </div>
+  </div>
+
+
+  {# ══════════════════════════════════════════ #}
+  {# Save button                               #}
+  {# ══════════════════════════════════════════ #}
+  <div class="mb-4">
+    <button type="submit" class="btn btn-primary btn-lg"
+            style="background:#420083;border-color:#420083;padding:10px 32px;">
+      <i class="fa fa-save"></i> Save Settings
+    </button>
+  </div>
+
+</form>
+
+{# ══════════════════════════════════════════════════════════ #}
+{# Scripts — placed inside `content` (not `javascripts`) on   #}
+{# purpose: some Misago layout.html builds don't expose a     #}
+{# `javascripts` block, which silently drops anything put     #}
+{# there. `content` is guaranteed to render (it's where the   #}
+{# rest of this page already renders), so the toggle/select   #}
+{# JS is placed here instead to guarantee it always loads.    #}
+{# ══════════════════════════════════════════════════════════ #}
+<script src="{% static 'misago_all_in_one_accessibility/js/aioa_accessibility.js' %}"></script>
+<script src="{% static 'misago_all_in_one_accessibility/js/aioa_icon_sync.js' %}"></script>
+<script>
+(function () {
+  // Live hex color preview
+  var inp  = document.getElementById("{{ form.aioa_color_code.id_for_label }}");
+  var prev = document.getElementById("aioa-color-preview");
+  if (inp && prev) {
+    inp.addEventListener("input", function () {
+      prev.style.background = "#" + this.value.replace(/^#/, "");
+    });
+  }
+})();
+</script>
+{% endblock content %}

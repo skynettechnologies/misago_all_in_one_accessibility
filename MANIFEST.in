@@ -1,0 +1,21 @@
+# Documentation
+include README.md
+include LICENSE
+
+# Static files and templates
+recursive-include misago_all_in_one_accessibility/static *
+recursive-include misago_all_in_one_accessibility/templates *
+
+# Migrations
+recursive-include misago_all_in_one_accessibility/migrations *.py
+
+# Exclude unwanted files
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude .DS_Store
+global-exclude *.swp
+global-exclude *.orig
+global-exclude *~
+
+# Python source files
+recursive-include misago_all_in_one_accessibility *.py
